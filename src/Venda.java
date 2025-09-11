@@ -5,7 +5,6 @@ import model.Cliente;
 import model.ItemVenda;
 import model.Produto;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,16 +12,16 @@ public class Venda implements Identificavel, Gerenciavel, Notificavel {
     private String id;
     private Cliente cliente;
     private List<model.ItemVenda> itens = new ArrayList<>();
-    private LocalDateTime dataCriacao;
+    private String dataCriacao;
     private String statusVenda;       // ABERTO, AGUARDANDO_PAGAMENTO, FINALIZADO
     private String statusPagamento;   // PENDENTE, PAGO
 
-    public Venda(String id, Cliente cliente) {
+    public Venda(String id, Cliente cliente,  String dataCriacao) {
         this.id = id;
         this.cliente = cliente;
-        this.dataCriacao = LocalDateTime.now();
         this.statusVenda = "ABERTO";
         this.statusPagamento = "PENDENTE";
+        this.dataCriacao = dataCriacao;
     }
 
     @Override
